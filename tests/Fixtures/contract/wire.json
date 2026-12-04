@@ -1,0 +1,129 @@
+{
+    "summary": {
+        "total": 2,
+        "counts": {
+            "like": 1,
+            "wow": 1
+        },
+        "top": "like",
+        "viewer": "wow"
+    },
+    "guest_summary": {
+        "total": 0,
+        "counts": [],
+        "top": null,
+        "viewer": null
+    },
+    "like_resource": {
+        "count": 2,
+        "viewer_state": {
+            "liked": true,
+            "reaction": "wow"
+        },
+        "breakdown": {
+            "like": 1,
+            "wow": 1
+        }
+    },
+    "guest_like_resource": {
+        "count": 0,
+        "viewer_state": {
+            "liked": false,
+            "reaction": null
+        },
+        "breakdown": []
+    },
+    "counts": {
+        "first": 2,
+        "first_wow": 1,
+        "second": 1
+    },
+    "like_score_order": [
+        2,
+        1,
+        3
+    ],
+    "trending_order": [
+        2,
+        1,
+        3
+    ],
+    "events": [
+        {
+            "event": "like.created",
+            "channel": "private-likes.PostTestModel.1",
+            "payload": {
+                "like_id": 1,
+                "actor_type": "ActorTestModel",
+                "actor_id": 1,
+                "likeable_type": "PostTestModel",
+                "likeable_id": 1,
+                "type": "like"
+            }
+        },
+        {
+            "event": "like.created",
+            "channel": "private-likes.PostTestModel.1",
+            "payload": {
+                "like_id": 2,
+                "actor_type": "ActorTestModel",
+                "actor_id": 2,
+                "likeable_type": "PostTestModel",
+                "likeable_id": 1,
+                "type": "love"
+            }
+        },
+        {
+            "event": "reaction.changed",
+            "channel": "private-likes.PostTestModel.1",
+            "payload": {
+                "like_id": 1,
+                "actor_type": "ActorTestModel",
+                "actor_id": 1,
+                "likeable_type": "PostTestModel",
+                "likeable_id": 1,
+                "from": "like",
+                "to": "wow"
+            }
+        },
+        {
+            "event": "like.removed",
+            "channel": "private-likes.PostTestModel.1",
+            "payload": {
+                "like_id": 2,
+                "actor_type": "ActorTestModel",
+                "actor_id": 2,
+                "likeable_type": "PostTestModel",
+                "likeable_id": 1,
+                "type": "love"
+            }
+        },
+        {
+            "event": "like.created",
+            "channel": "private-likes.PostTestModel.1",
+            "payload": {
+                "like_id": 3,
+                "actor_type": "ActorTestModel",
+                "actor_id": 3,
+                "likeable_type": "PostTestModel",
+                "likeable_id": 1,
+                "type": "like"
+            }
+        },
+        {
+            "event": "like.created",
+            "channel": "private-likes.PostTestModel.2",
+            "payload": {
+                "like_id": 4,
+                "actor_type": "ActorTestModel",
+                "actor_id": 1,
+                "likeable_type": "PostTestModel",
+                "likeable_id": 2,
+                "type": "love"
+            }
+        }
+    ],
+    "errors": {
+        "invalid_reaction_type": "The reaction type [angry] is not allowed. Allowed types: [like, love, wow]."
+    }
+}
