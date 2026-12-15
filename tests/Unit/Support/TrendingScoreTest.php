@@ -161,3 +161,16 @@ it('reads a blank override as not set, so the package expression applies (strict
 
     expect(TrendingScore::trending('pgsql')['expression'])->toContain('created_at >= ?');
 })->with(['blank entry' => [['pgsql' => '']], 'whitespace entry' => [['pgsql' => '  ']], 'blank map' => ['']]);
+
+it('refuses weights the scores\' DECIMAL(20,10) cannot hold (strict config)', function (string $key, mixed $value, Closure $read): void {
+    config()->set('likes.weights', ['love' => 4]);
+    config()->set($key, $value);
+
+    expect($read)->toThrow(InvalidConfigurationException::class, $key);
+})->with([
+    'a weight' => ['likes.weights', ['love' => 1e10], fn () => TrendingScore::weightedSum()],
+    'a negative weight' => ['likes.weights', ['love' => -10_000_000_000], fn () => TrendingScore::weightedSum()],
+    'default weight' => ['likes.default_weight', 1e10, fn () => TrendingScore::weightedSum()],
+    'recent multiplier' => ['likes.trending.recent_multiplier', 2e10, fn () => TrendingScore::portableTrending()],
+    'not finite' => ['likes.default_weight', INF, fn () => TrendingScore::weightedSum()],
+]);

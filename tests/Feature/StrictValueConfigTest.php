@@ -130,3 +130,15 @@ it('flags a broken setting in about instead of failing (strict config)', functio
     expect($output)->toMatch('/Reactions\W+INVALID/')
         ->and($output)->toMatch('/Default reaction\W+INVALID/');
 });
+
+it('refuses a reaction type longer than the type column (strict config)', function (): void {
+    config()->set('likes.reactions', ['like', str_repeat('r', 65)]);
+
+    expect(fn () => ReactionType::allowed())->toThrow(InvalidConfigurationException::class, 'likes.reactions');
+});
+
+it('accepts a reaction type that fills the type column (strict config)', function (): void {
+    config()->set('likes.reactions', ['like', str_repeat('r', 64)]);
+
+    expect(ReactionType::allowed())->toHaveCount(2);
+});

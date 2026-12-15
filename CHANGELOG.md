@@ -6,6 +6,12 @@ All notable changes to `likes-for-laravel` are documented in this file. The form
 
 ## Unreleased
 
+### Fixed
+
+- A reaction type longer than the 64-character `type` column, or a weight, default weight or trending multiplier
+  the scores' `DECIMAL(20,10)` can't hold (|value| ≥ 10¹⁰, or not finite), now throws
+  `InvalidConfigurationException` when read, instead of failing every write or score query on PostgreSQL.
+
 ## 2.1.0 - 2026-11-15
 
 ### Added

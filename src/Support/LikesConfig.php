@@ -21,6 +21,11 @@ use RoundlyConsulting\PackageToolkit\Support\Config;
  */
 final class LikesConfig
 {
+    /** The `likes.type` column's length. */
+    private const MAX_REACTION_LENGTH = 64;
+
+    private const NUMBER_RANGE = 'a number between -9999999999 and 9999999999 (the scores\' DECIMAL(20,10))';
+
     /** The likes table's own key type (`likes.primary_key_type`). */
     public static function primaryKeyType(): KeyType
     {
@@ -69,6 +74,11 @@ final class LikesConfig
                 throw self::invalid($key, 'a non-empty list of reaction types', $type);
             }
 
+            // The `type` column is a string(64): a longer type fails every write of it.
+            if (mb_strlen($type) > self::MAX_REACTION_LENGTH) {
+                throw self::invalid($key, 'reaction types of at most '.self::MAX_REACTION_LENGTH.' characters', $type);
+            }
+
             $types[] = $type;
         }
 
@@ -94,6 +104,10 @@ final class LikesConfig
         foreach ($weights as $type => $weight) {
             if (! is_string($type) || (! is_int($weight) && ! is_float($weight))) {
                 throw self::invalid($key, 'a map of reaction type => number', is_string($type) ? $weight : $type);
+            }
+
+            if (! self::storable($weight)) {
+                throw self::invalid($key, self::NUMBER_RANGE, $weight);
             }
 
             $resolved[$type] = $weight;
@@ -164,12 +178,22 @@ final class LikesConfig
         return $callable;
     }
 
+    /** Whether the scores' `DECIMAL(20,10)` holds the number. */
+    private static function storable(int|float $value): bool
+    {
+        return is_finite((float) $value) && abs($value) < 1e10;
+    }
+
     private static function number(string $key, int|float $default): int|float
     {
         $value = self::unlessBlank(config($key)) ?? $default;
 
         if (! is_int($value) && ! is_float($value)) {
             throw self::invalid($key, 'a number', $value);
+        }
+
+        if (! self::storable($value)) {
+            throw self::invalid($key, self::NUMBER_RANGE, $value);
         }
 
         return $value;
