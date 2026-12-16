@@ -6,6 +6,12 @@ All notable changes to `likes-for-laravel` are documented in this file. The form
 
 ## Unreleased
 
+## 2.1.1 - 2026-12-16
+
+### Changed
+
+- Documentation: the README keeps a single usage example; the full guide is on the docs site.
+
 ### Fixed
 
 - A reaction type longer than the 64-character `type` column, or a weight, default weight or trending multiplier
